@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS rooms (code text PRIMARY KEY, host text NOT NULL, state text NOT NULL, revision integer DEFAULT 0 NOT NULL, updated bigint NOT NULL, owner_id text);
+CREATE INDEX IF NOT EXISTS rooms_owner_updated ON rooms(owner_id,updated);
+CREATE TABLE IF NOT EXISTS question_edits (id text PRIMARY KEY, category text NOT NULL, question text NOT NULL, answer text NOT NULL, points integer NOT NULL, source text DEFAULT '' NOT NULL, deleted integer DEFAULT 0 NOT NULL, updated bigint NOT NULL);
+CREATE TABLE IF NOT EXISTS favorites (id text PRIMARY KEY,user_id text NOT NULL,category text NOT NULL);
+CREATE INDEX IF NOT EXISTS favorites_user ON favorites(user_id);
+CREATE TABLE IF NOT EXISTS match_history (id text PRIMARY KEY,user_id text NOT NULL,code text NOT NULL,name text NOT NULL,winner text NOT NULL,points integer NOT NULL,correct integer NOT NULL,date bigint NOT NULL);
+CREATE INDEX IF NOT EXISTS history_user_date ON match_history(user_id,date);
+CREATE TABLE IF NOT EXISTS profiles (user_id text PRIMARY KEY,name text NOT NULL,updated bigint NOT NULL);
+CREATE TABLE IF NOT EXISTS users (id text PRIMARY KEY, username text NOT NULL UNIQUE, password_hash text NOT NULL, created bigint NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions (token_hash text PRIMARY KEY, user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires bigint NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS login_limits (key text PRIMARY KEY, count integer NOT NULL, expires bigint NOT NULL);

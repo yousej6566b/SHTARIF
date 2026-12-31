@@ -1,0 +1,1 @@
+export default function NotFound(){return <main style={{minHeight:'100vh',display:'grid',placeItems:'center',textAlign:'center'}}><div><h1>الصفحة غير موجودة</h1><p>ضاع السؤال؟ ارجع للصفحة الرئيسية.</p><a className="btn gold" href="/">رجوع للرئيسية</a></div></main>}

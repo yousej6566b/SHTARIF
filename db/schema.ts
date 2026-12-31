@@ -1,0 +1,6 @@
+import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+export const rooms=sqliteTable('rooms',{code:text('code').primaryKey(),ownerId:text('owner_id'),host:text('host').notNull(),state:text('state').notNull(),revision:integer('revision').notNull().default(0),updated:integer('updated').notNull()});
+export const questionEdits=sqliteTable('question_edits',{id:text('id').primaryKey(),category:text('category').notNull(),question:text('question').notNull(),answer:text('answer').notNull(),points:integer('points').notNull(),source:text('source').notNull().default(''),deleted:integer('deleted').notNull().default(0),updated:integer('updated').notNull()});
+export const profiles=sqliteTable('profiles',{userId:text('user_id').primaryKey(),name:text('name').notNull(),updated:integer('updated').notNull()});
+export const favorites=sqliteTable('favorites',{id:text('id').primaryKey(),userId:text('user_id').notNull(),category:text('category').notNull()});
+export const matchHistory=sqliteTable('match_history',{id:text('id').primaryKey(),userId:text('user_id').notNull(),code:text('code').notNull(),name:text('name').notNull(),winner:text('winner').notNull(),points:integer('points').notNull(),correct:integer('correct').notNull(),date:integer('date').notNull()});
